@@ -111,7 +111,7 @@ a{color:inherit}
 }
 .m-count b{font-family:var(--font-num);font-size:13px;font-weight:700;letter-spacing:.02em}
 .m-head .chev{margin-left:auto;border-right-color:var(--muted);border-bottom-color:var(--muted)}
-.m-body{display:grid;gap:14px;min-width:0;padding:12px 0 2px}
+.m-body{display:grid;gap:14px;min-width:0;padding:14px 0 2px}
 .session{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;box-shadow:0 1px 2px rgba(20,25,12,.05);
@@ -373,20 +373,32 @@ a{color:inherit}
   </footer>
 </div>
 <script>
-/* 회차 탭을 누르면 그 회차가 든 달과 회차 카드를 함께 펼친다. 저장하는 값은 없다. */
+/* 회차 탭을 누르거나 #d-날짜 링크로 들어오면 그 회차와 그 회차가 든 달을 함께 펼친다. 저장하는 값은 없다. */
 (function () {
-  document.addEventListener('click', function (e) {
-    var link = e.target.closest ? e.target.closest('a[href^="#d-"]') : null;
-    if (!link) return;
-    var card = document.querySelector(link.getAttribute('href'));
-    if (!card) return;
+  var HASH = /^#d-\d{4}-\d{2}-\d{2}$/;
+  function reveal(hash) {
+    if (!hash || !HASH.test(hash)) return null;
+    var card = document.querySelector(hash);
+    if (!card) return null;
     var grp = card.closest('details.mgrp');
     if (grp) grp.open = true;
     var box = card.querySelector('details');
     if (box) box.open = true;
     var tabs = document.querySelectorAll('.dates a');
-    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i] === link);
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle('on', tabs[i].getAttribute('href') === hash);
+    }
+    return card;
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href^="#d-"]') : null;
+    if (link) reveal(link.getAttribute('href'));
   });
+  window.addEventListener('hashchange', function () {
+    reveal(location.hash);
+  });
+  var opened = reveal(location.hash);
+  if (opened) opened.scrollIntoView();
 })();
 </script>
 </body>
