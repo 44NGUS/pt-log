@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#12180F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080C07" media="(prefers-color-scheme: dark)">
+<title>임선경님 PT 일지</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --bg:#F2EFE6; --surface:#FFFDF7; --surface-2:#EAE5D7; --ink:#181B12; --muted:#6C7262;
+  --line:#DBD4C2; --line-soft:#E8E2D2; --grain:rgba(24,27,18,.05);
+  --slate:#12180F; --slate-ink:#F1F5E9; --slate-muted:#9AA98D; --slate-line:rgba(255,255,255,.07);
+  --accent:#B9EE3F; --accent-ink:#16200A; --accent-soft:#EEF7D6; --mark:#4F7D17;
+  --radius:18px;
+  --font-read:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --font-disp:'Do Hyeon','Pretendard',system-ui,sans-serif;
+  --font-num:'Barlow Condensed','Pretendard',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E120D; --surface:#161C14; --surface-2:#1E261B; --ink:#EAF0E2; --muted:#96A388;
+    --line:#273021; --line-soft:#212A1C; --grain:rgba(236,244,226,.035);
+    --slate:#080C07; --slate-ink:#EEF4E4; --slate-muted:#8C9B80; --slate-line:rgba(255,255,255,.06);
+    --accent:#C8F45A; --accent-ink:#101705; --accent-soft:#1F2A13; --mark:#B6E24A;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;background-color:var(--bg);color:var(--ink);
+  font-family:var(--font-read);font-size:15px;line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px,var(--grain) 1px,transparent 0);
+  background-size:22px 22px;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+a{color:inherit}
+.sep{padding:0 4px;opacity:.5}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px;border-radius:6px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+/* ---------- header : the sheet's label ---------- */
+.top{
+  position:relative;overflow:hidden;margin-top:calc(14px + env(safe-area-inset-top));padding:18px 20px 20px;
+  background:var(--slate);color:var(--slate-ink);border-radius:20px;
+  border:1px solid var(--slate-line);
+}
+.top::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(122deg,transparent 0 22px,rgba(255,255,255,.028) 22px 23px);
+}
+.top::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),rgba(185,238,63,.12) 62%,transparent);
+}
+.topline{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kicker{margin:0;font-family:var(--font-num);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.badge{
+  display:inline-flex;align-items:baseline;gap:4px;flex:0 0 auto;
+  background:var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:3px 11px 4px;font-size:11.5px;font-weight:800;letter-spacing:.01em;
+}
+.badge b{font-family:var(--font-num);font-size:15px;line-height:1;font-weight:700}
+.top h1{position:relative;margin:9px 0 0;font-family:var(--font-disp);font-weight:400;font-size:26px;line-height:1.22;letter-spacing:-.005em}
+.sub{position:relative;margin:9px 0 0;font-size:12.5px;line-height:1.5;color:var(--slate-muted)}
+.sub b{color:var(--slate-ink);font-weight:600}
+.sub .n{font-family:var(--font-num);font-size:14.5px;letter-spacing:.04em}
+
+/* ---------- date strip ---------- */
+.dates{display:flex;gap:8px;overflow-x:auto;min-width:0;padding:16px 1px 2px;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.dates a{
+  flex:0 0 auto;text-decoration:none;white-space:nowrap;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:7px 13px 8px;
+  font-family:var(--font-num);font-size:14px;letter-spacing:.05em;
+}
+.dates a.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* ---------- sessions ---------- */
+.sessions{display:grid;gap:14px;min-width:0;padding:16px 0 4px}
+.session{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 1px 2px rgba(20,25,12,.05);
+}
+.s-head{
+  display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;
+  padding:15px 18px;background:var(--slate);color:var(--slate-ink);
+}
+.s-head::-webkit-details-marker{display:none}
+.s-head::marker{content:''}
+.s-date{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;
+}
+.s-dow{
+  font-size:11px;font-weight:800;line-height:1;letter-spacing:.02em;
+  color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:3px 6px 4px;
+}
+.s-meta{margin-left:auto;flex:0 0 auto;display:flex;align-items:baseline;gap:4px;font-size:11.5px;color:var(--slate-muted);white-space:nowrap}
+.s-meta b{font-family:var(--font-num);font-size:14.5px;font-weight:600;color:var(--slate-ink);letter-spacing:.03em}
+@media (max-width:380px){.s-meta .clipn{display:none}}
+.chev{
+  flex:0 0 auto;width:8px;height:8px;margin-left:2px;
+  border-right:1.8px solid var(--slate-muted);border-bottom:1.8px solid var(--slate-muted);
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease;
+}
+details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+
+.s-body{padding:0 18px 6px}
+.note{
+  margin:14px 0 2px;padding:10px 12px;border-radius:0 10px 10px 0;
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  font-size:13.5px;line-height:1.58;
+}
+.ex{list-style:none;margin:0;padding:0}
+.ex-item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 8px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.ex-item:first-child{border-top:0;padding-top:15px}
+.ex-no{
+  font-family:var(--font-num);font-size:19px;font-weight:600;line-height:1.3;
+  letter-spacing:.07em;color:var(--mark);padding-top:1px;
+}
+.ex-name{font-size:16.5px;font-weight:700;line-height:1.38;letter-spacing:-.012em;word-break:keep-all}
+.desc{list-style:none;margin:7px 0 0;padding:0}
+.desc li{position:relative;padding-left:14px;font-size:14px;line-height:1.62;word-break:keep-all}
+.desc li+li{margin-top:4px}
+.desc li::before{
+  content:'';position:absolute;left:1px;top:.64em;width:5px;height:5px;
+  border-radius:1.5px;background:var(--mark);opacity:.45;
+}
+.clips{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.clip{
+  margin:0;flex:1 1 220px;min-width:0;max-width:340px;padding:5px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+}
+.clip.tall{flex-basis:200px;max-width:262px}
+.clip img{display:block;width:100%;height:auto;border-radius:10px}
+
+.empty{
+  margin:16px 0;padding:26px 20px;text-align:center;
+  background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);
+  color:var(--muted);font-size:13.5px;line-height:1.6;
+}
+
+.foot{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;
+  margin-top:6px;padding:16px 2px 0;border-top:1px solid var(--line-soft);
+  font-size:11.5px;line-height:1.5;color:var(--muted);
+}
+.foot .upd{font-family:var(--font-num);font-size:12.5px;letter-spacing:.04em}
+
+@media (min-width:720px){
+  .wrap{padding:0 24px}
+  .top{margin-top:calc(20px + env(safe-area-inset-top));padding:22px 26px 24px;border-radius:22px}
+  .top h1{font-size:30px}
+  .s-head{padding:16px 22px}
+  .s-body{padding:0 22px 8px}
+  .ex-item{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="topline">
+      <p class="kicker">Training Log</p>
+      <span class="badge"><b>1</b>회 기록</span>
+    </div>
+    <h1>임선경님 PT 일지</h1>
+    <p class="sub">최근 기록 <b>2026. 12. 14 (월)</b><span class="sep">·</span>운동 <b class="n">2</b>개</p>
+  </header>
+  <div class="sessions">
+    <section class="session" id="d-2026-12-14">
+      <details open>
+        <summary class="s-head">
+          <h2 class="s-date">2026년 12월 14일<span class="s-dow">월</span></h2>
+          <span class="s-meta"><b>2</b>개 운동<span class="clipn"><span class="sep">·</span><b>2</b>장</span></span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="s-body">
+          <ol class="ex">
+            <li class="ex-item">
+              <span class="ex-no">01</span>
+              <div class="ex-body">
+                <h3 class="ex-name">수트케이스 캐리</h3>
+                <ul class="desc">
+                  <li>덤벨을 왼쪽 손으로만 들고 걷기(왼쪽으로 몰리는 무게중심을 잡기 위해 오른쪽 근육들이 강화)</li>
+                  <li>덤벨 7kg 무게로 진행</li>
+                </ul>
+                <div class="clips">
+                  <figure class="clip"><img src="clips/f134.gif" alt="수트케이스 캐리 동작" width="480" height="270" loading="lazy" decoding="async"></figure>
+                </div>
+              </div>
+            </li>
+            <li class="ex-item">
+              <span class="ex-no">02</span>
+              <div class="ex-body">
+                <h3 class="ex-name">닐링 스쿼트</h3>
+                <ul class="desc">
+                  <li>바닥에 무릎은 벌려 꿇고 발목은 가볍게 모아주기</li>
+                  <li>덤벨 또는 케틀벨을 몸에 밀착 시키고 힙힌지로 상체 기울여주며 뒤로 앉아주기</li>
+                  <li>엉덩이는 앞 뒤 움직임</li>
+                </ul>
+                <div class="clips">
+                  <figure class="clip"><img src="clips/f105.gif" alt="닐링 스쿼트 동작" width="402" height="306" loading="lazy" decoding="async"></figure>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </details>
+    </section>
+  </div>
+  <footer class="foot">
+    <span>코치가 수업 후 기록한 운동 일지입니다.</span>
+    <span class="upd">최근 업데이트 2026. 12. 14</span>
+  </footer>
+</div>
+<script>
+/* 회차 탭을 누르면 그 회차 카드를 펼친다. 저장하는 값은 없다. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href^="#d-"]') : null;
+    if (!link) return;
+    var card = document.querySelector(link.getAttribute('href'));
+    if (!card) return;
+    var box = card.querySelector('details');
+    if (box) box.open = true;
+    var tabs = document.querySelectorAll('.dates a');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i] === link);
+  });
+})();
+</script>
+</body>
+</html>
