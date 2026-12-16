@@ -84,7 +84,34 @@ a{color:inherit}
 .dates a.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
 /* ---------- sessions ---------- */
-.sessions{display:grid;gap:14px;min-width:0;padding:16px 0 4px}
+.sessions{display:grid;gap:18px;min-width:0;padding:16px 0 4px}
+
+/* month group : 달마다 묶는 접이식 칸 */
+.mgrp{min-width:0}
+.m-head{
+  display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;
+  min-height:48px;padding:10px 14px 10px 15px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,border-color .18s ease;
+}
+.m-head::-webkit-details-marker{display:none}
+.m-head::marker{content:''}
+.m-head:hover{border-color:var(--muted)}
+.m-head:active{background:var(--line-soft)}
+.m-title{
+  font-family:var(--font-disp);font-weight:400;font-size:17px;line-height:1.2;
+  letter-spacing:-.004em;color:var(--ink);
+}
+.m-count{
+  display:inline-flex;align-items:baseline;gap:1px;flex:0 0 auto;
+  padding:2px 8px 3px;border-radius:999px;
+  background:var(--accent-soft);border:1px solid var(--line);
+  font-size:10.5px;font-weight:700;line-height:1.4;color:var(--mark);
+}
+.m-count b{font-family:var(--font-num);font-size:13px;font-weight:700;letter-spacing:.02em}
+.m-head .chev{margin-left:auto;border-right-color:var(--muted);border-bottom-color:var(--muted)}
+.m-body{display:grid;gap:14px;min-width:0;padding:12px 0 2px}
 .session{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;box-shadow:0 1px 2px rgba(20,25,12,.05);
@@ -111,7 +138,8 @@ a{color:inherit}
   border-right:1.8px solid var(--slate-muted);border-bottom:1.8px solid var(--slate-muted);
   transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease;
 }
-details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.session > details[open] > .s-head .chev,
+.mgrp[open] > .m-head .chev{transform:rotate(-135deg) translate(-2px,-2px)}
 
 .s-body{padding:0 18px 6px}
 .note{
@@ -159,6 +187,9 @@ details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
   .wrap{padding:0 24px}
   .top{margin-top:calc(20px + env(safe-area-inset-top));padding:22px 26px 24px;border-radius:22px}
   .top h1{font-size:30px}
+  .sessions{gap:22px}
+  .m-head{padding:11px 18px 11px 19px}
+  .m-title{font-size:18.5px}
   .s-head{padding:16px 22px}
   .s-body{padding:0 22px 8px}
   .ex-item{padding:18px 0}
@@ -176,113 +207,122 @@ details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
     <p class="sub">최근 기록 <b>2026. 12. 14 (월)</b><span class="sep">·</span>운동 <b class="n">7</b>개</p>
   </header>
   <div class="sessions">
-    <section class="session" id="d-2026-12-14">
-      <details open>
-        <summary class="s-head">
-          <h2 class="s-date">2026년 12월 14일<span class="s-dow">월</span></h2>
-          <span class="s-meta"><b>7</b>개 운동<span class="clipn"><span class="sep">·</span><b>5</b>장</span></span>
+      <details class="mgrp" open>
+        <summary class="m-head">
+          <h2 class="m-title">2026년 12월</h2>
+          <span class="m-count"><b>1</b>회</span>
           <span class="chev" aria-hidden="true"></span>
         </summary>
-        <div class="s-body">
-          <ol class="ex">
-            <li class="ex-item">
-              <span class="ex-no">01</span>
-              <div class="ex-body">
-                <h3 class="ex-name">수트케이스 캐리</h3>
-                <ul class="desc">
-                  <li>덤벨을 왼쪽 손으로만 들고 걷기(왼쪽으로 몰리는 무게중심을 잡기 위해 오른쪽 근육들이 강화)</li>
-                  <li>덤벨 7kg 무게로 진행</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f134.gif" alt="수트케이스 캐리 동작" width="480" height="270" loading="lazy" decoding="async"></figure>
-                </div>
+        <div class="m-body">
+          <section class="session" id="d-2026-12-14">
+            <details open>
+              <summary class="s-head">
+                <h2 class="s-date">2026년 12월 14일<span class="s-dow">월</span></h2>
+                <span class="s-meta"><b>7</b>개 운동<span class="clipn"><span class="sep">·</span><b>5</b>장</span></span>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="s-body">
+                <ol class="ex">
+                  <li class="ex-item">
+                    <span class="ex-no">01</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">수트케이스 캐리</h3>
+                      <ul class="desc">
+                        <li>덤벨을 왼쪽 손으로만 들고 걷기(왼쪽으로 몰리는 무게중심을 잡기 위해 오른쪽 근육들이 강화)</li>
+                        <li>덤벨 7kg 무게로 진행</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f134.gif" alt="수트케이스 캐리 동작" width="480" height="270" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">02</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">닐링 스쿼트</h3>
+                      <ul class="desc">
+                        <li>바닥에 무릎은 벌려 꿇고 발목은 가볍게 모아주기</li>
+                        <li>덤벨 또는 케틀벨을 몸에 밀착 시키고 힙힌지로 상체 기울여주며 뒤로 앉아주기</li>
+                        <li>엉덩이는 앞 뒤 움직임</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f105.gif" alt="닐링 스쿼트 동작" width="402" height="306" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">03</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">체스트프레스 (전거근 타겟)</h3>
+                      <ul class="desc">
+                        <li>체스트 프레스 머신에서 진행</li>
+                        <li>허리는 붙이고 팔은 편채로 고정</li>
+                        <li>흉추만 앞으로 말면서 닫았다가 펴주기</li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">04</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">체스트업</h3>
+                      <ul class="desc">
+                        <li>가슴을 들어올리는 동작</li>
+                        <li>턱을 가볍게 당기고 윗가슴이 올라가며 자연스럽게 어깨가 내려가도록 유도</li>
+                        <li>동작이 익숙해지면 어깨가 내려가면서 어깨 안정화</li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">05</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">케이블 스탠딩 로테이션</h3>
+                      <ul class="desc">
+                        <li>어깨 뒷편에 케이블 위치</li>
+                        <li>발바닥은 고정 골반과 상체만 뒤로 돌려 케이블 손잡이 잡기</li>
+                        <li>골반과 상체 힘으로 몸통 회전</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f441.jpg" alt="케이블 스탠딩 로테이션 동작" width="558" height="512" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">06</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">케틀벨 암바 프레스</h3>
+                      <ul class="desc">
+                        <li>케틀벨 암바 자세에서 팔꿈치를 접어 몸 뒤로 보내주기</li>
+                        <li>날개뼈쪽에 꽉 쪼여지는 느낌</li>
+                        <li>손이 안쪽 또는 바깥쪽으로 쏠리지 않게 주의</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f242.jpg" alt="케틀벨 암바 프레스 동작" width="1080" height="632" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">07</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">클럽벨 헤드캐스트</h3>
+                      <ul class="desc">
+                        <li>양손으로 클럽벨을 잡고 가슴 앞에서 준비하기</li>
+                        <li>양팔을 위로 들어 올리며 클럽벨을 머리 뒤쪽으로 넘기기</li>
+                        <li>클럽벨 헤드가 머리 뒤쪽을 지나 등 뒤 아래 방향으로 자연스럽게 떨어지도록 하기</li>
+                        <li>클럽벨의 무게와 움직임을 활용해 다시 머리 뒤쪽을 지나 가슴 앞으로 돌아오기</li>
+                        <li>동작 내내 어깨와 팔의 움직임을 부드럽게 연결하기</li>
+                        <li>핵심은 팔로 억지로 들어 올리기보다 클럽벨의 무게중심과 움직임을 활용해 부드럽게 넘겨주는 것!</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f106.gif" alt="클럽벨 헤드캐스트 동작" width="478" height="270" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                </ol>
               </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">02</span>
-              <div class="ex-body">
-                <h3 class="ex-name">닐링 스쿼트</h3>
-                <ul class="desc">
-                  <li>바닥에 무릎은 벌려 꿇고 발목은 가볍게 모아주기</li>
-                  <li>덤벨 또는 케틀벨을 몸에 밀착 시키고 힙힌지로 상체 기울여주며 뒤로 앉아주기</li>
-                  <li>엉덩이는 앞 뒤 움직임</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f105.gif" alt="닐링 스쿼트 동작" width="402" height="306" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">03</span>
-              <div class="ex-body">
-                <h3 class="ex-name">체스트프레스 (전거근 타겟)</h3>
-                <ul class="desc">
-                  <li>체스트 프레스 머신에서 진행</li>
-                  <li>허리는 붙이고 팔은 편채로 고정</li>
-                  <li>흉추만 앞으로 말면서 닫았다가 펴주기</li>
-                </ul>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">04</span>
-              <div class="ex-body">
-                <h3 class="ex-name">체스트업</h3>
-                <ul class="desc">
-                  <li>가슴을 들어올리는 동작</li>
-                  <li>턱을 가볍게 당기고 윗가슴이 올라가며 자연스럽게 어깨가 내려가도록 유도</li>
-                  <li>동작이 익숙해지면 어깨가 내려가면서 어깨 안정화</li>
-                </ul>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">05</span>
-              <div class="ex-body">
-                <h3 class="ex-name">케이블 스탠딩 로테이션</h3>
-                <ul class="desc">
-                  <li>어깨 뒷편에 케이블 위치</li>
-                  <li>발바닥은 고정 골반과 상체만 뒤로 돌려 케이블 손잡이 잡기</li>
-                  <li>골반과 상체 힘으로 몸통 회전</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f441.jpg" alt="케이블 스탠딩 로테이션 동작" width="558" height="512" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">06</span>
-              <div class="ex-body">
-                <h3 class="ex-name">케틀벨 암바 프레스</h3>
-                <ul class="desc">
-                  <li>케틀벨 암바 자세에서 팔꿈치를 접어 몸 뒤로 보내주기</li>
-                  <li>날개뼈쪽에 꽉 쪼여지는 느낌</li>
-                  <li>손이 안쪽 또는 바깥쪽으로 쏠리지 않게 주의</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f242.jpg" alt="케틀벨 암바 프레스 동작" width="1080" height="632" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">07</span>
-              <div class="ex-body">
-                <h3 class="ex-name">클럽벨 헤드캐스트</h3>
-                <ul class="desc">
-                  <li>양손으로 클럽벨을 잡고 가슴 앞에서 준비하기</li>
-                  <li>양팔을 위로 들어 올리며 클럽벨을 머리 뒤쪽으로 넘기기</li>
-                  <li>클럽벨 헤드가 머리 뒤쪽을 지나 등 뒤 아래 방향으로 자연스럽게 떨어지도록 하기</li>
-                  <li>클럽벨의 무게와 움직임을 활용해 다시 머리 뒤쪽을 지나 가슴 앞으로 돌아오기</li>
-                  <li>동작 내내 어깨와 팔의 움직임을 부드럽게 연결하기</li>
-                  <li>핵심은 팔로 억지로 들어 올리기보다 클럽벨의 무게중심과 움직임을 활용해 부드럽게 넘겨주는 것!</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f106.gif" alt="클럽벨 헤드캐스트 동작" width="478" height="270" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-          </ol>
+            </details>
+          </section>
         </div>
       </details>
-    </section>
   </div>
   <footer class="foot">
     <span>코치가 수업 후 기록한 운동 일지입니다.</span>
@@ -290,13 +330,15 @@ details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
   </footer>
 </div>
 <script>
-/* 회차 탭을 누르면 그 회차 카드를 펼친다. 저장하는 값은 없다. */
+/* 회차 탭을 누르면 그 회차가 든 달과 회차 카드를 함께 펼친다. 저장하는 값은 없다. */
 (function () {
   document.addEventListener('click', function (e) {
     var link = e.target.closest ? e.target.closest('a[href^="#d-"]') : null;
     if (!link) return;
     var card = document.querySelector(link.getAttribute('href'));
     if (!card) return;
+    var grp = card.closest('details.mgrp');
+    if (grp) grp.open = true;
     var box = card.querySelector('details');
     if (box) box.open = true;
     var tabs = document.querySelectorAll('.dates a');

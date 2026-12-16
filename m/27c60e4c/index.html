@@ -84,7 +84,34 @@ a{color:inherit}
 .dates a.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
 /* ---------- sessions ---------- */
-.sessions{display:grid;gap:14px;min-width:0;padding:16px 0 4px}
+.sessions{display:grid;gap:18px;min-width:0;padding:16px 0 4px}
+
+/* month group : 달마다 묶는 접이식 칸 */
+.mgrp{min-width:0}
+.m-head{
+  display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;
+  min-height:48px;padding:10px 14px 10px 15px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,border-color .18s ease;
+}
+.m-head::-webkit-details-marker{display:none}
+.m-head::marker{content:''}
+.m-head:hover{border-color:var(--muted)}
+.m-head:active{background:var(--line-soft)}
+.m-title{
+  font-family:var(--font-disp);font-weight:400;font-size:17px;line-height:1.2;
+  letter-spacing:-.004em;color:var(--ink);
+}
+.m-count{
+  display:inline-flex;align-items:baseline;gap:1px;flex:0 0 auto;
+  padding:2px 8px 3px;border-radius:999px;
+  background:var(--accent-soft);border:1px solid var(--line);
+  font-size:10.5px;font-weight:700;line-height:1.4;color:var(--mark);
+}
+.m-count b{font-family:var(--font-num);font-size:13px;font-weight:700;letter-spacing:.02em}
+.m-head .chev{margin-left:auto;border-right-color:var(--muted);border-bottom-color:var(--muted)}
+.m-body{display:grid;gap:14px;min-width:0;padding:12px 0 2px}
 .session{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;box-shadow:0 1px 2px rgba(20,25,12,.05);
@@ -111,7 +138,8 @@ a{color:inherit}
   border-right:1.8px solid var(--slate-muted);border-bottom:1.8px solid var(--slate-muted);
   transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease;
 }
-details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.session > details[open] > .s-head .chev,
+.mgrp[open] > .m-head .chev{transform:rotate(-135deg) translate(-2px,-2px)}
 
 .s-body{padding:0 18px 6px}
 .note{
@@ -159,6 +187,9 @@ details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
   .wrap{padding:0 24px}
   .top{margin-top:calc(20px + env(safe-area-inset-top));padding:22px 26px 24px;border-radius:22px}
   .top h1{font-size:30px}
+  .sessions{gap:22px}
+  .m-head{padding:11px 18px 11px 19px}
+  .m-title{font-size:18.5px}
   .s-head{padding:16px 22px}
   .s-body{padding:0 22px 8px}
   .ex-item{padding:18px 0}
@@ -177,155 +208,164 @@ details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
   </header>
   <nav class="dates" aria-label="수업 회차"><a href="#d-2026-12-18" class="on" title="2026년 12월 18일">12.18 (금)</a><a href="#d-2026-12-16" title="2026년 12월 16일">12.16 (수)</a></nav>
   <div class="sessions">
-    <section class="session" id="d-2026-12-18">
-      <details open>
-        <summary class="s-head">
-          <h2 class="s-date">2026년 12월 18일<span class="s-dow">금</span></h2>
-          <span class="s-meta"><b>3</b>개 운동<span class="clipn"><span class="sep">·</span><b>3</b>장</span></span>
+      <details class="mgrp" open>
+        <summary class="m-head">
+          <h2 class="m-title">2026년 12월</h2>
+          <span class="m-count"><b>2</b>회</span>
           <span class="chev" aria-hidden="true"></span>
         </summary>
-        <div class="s-body">
-          <ol class="ex">
-            <li class="ex-item">
-              <span class="ex-no">01</span>
-              <div class="ex-body">
-                <h3 class="ex-name">1.5랫풀다운</h3>
-                <ul class="desc">
-                  <li>기존 랫풀다운과 자세 동일</li>
-                  <li>첫번째 당기기-&gt; 절반 풀기 -&gt;두번째 당기기-&gt;제자리</li>
-                  <li>두번째 수축때 강한 수축감을 강조</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f195.gif" alt="1.5랫풀다운 동작" width="480" height="292" loading="lazy" decoding="async"></figure>
-                </div>
+        <div class="m-body">
+          <section class="session" id="d-2026-12-18">
+            <details open>
+              <summary class="s-head">
+                <h2 class="s-date">2026년 12월 18일<span class="s-dow">금</span></h2>
+                <span class="s-meta"><b>3</b>개 운동<span class="clipn"><span class="sep">·</span><b>3</b>장</span></span>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="s-body">
+                <ol class="ex">
+                  <li class="ex-item">
+                    <span class="ex-no">01</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">1.5랫풀다운</h3>
+                      <ul class="desc">
+                        <li>기존 랫풀다운과 자세 동일</li>
+                        <li>첫번째 당기기-&gt; 절반 풀기 -&gt;두번째 당기기-&gt;제자리</li>
+                        <li>두번째 수축때 강한 수축감을 강조</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f195.gif" alt="1.5랫풀다운 동작" width="480" height="292" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">02</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">네거티브 풀업</h3>
+                      <ul class="desc">
+                        <li>점프하고 내려올때 최대한 등으로 버티기</li>
+                        <li>10회씩 4세트 이상 추천</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip tall"><img src="clips/f411.gif" alt="네거티브 풀업 동작" width="368" height="654" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">03</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">랫풀다운</h3>
+                      <ul class="desc">
+                        <li>무릎패드 높이는 낮게 설정 후 뒷꿈치를 들어서 패드와 최대한 밀착 (하체 고정)</li>
+                        <li>허벅지 중간-무릎사이쯤 패드가 닿도록 앉기</li>
+                        <li>상체는 뒤로 살짝 기울이고 배에 힘들어오는지 인지하기 (허리 꺾이지 않게 주의)</li>
+                        <li>케이블 궤적과 아랫팔 각도를 일치시키며 팔꿈치가 옆구리를 지나 몸 뒤로 향하도록 당기기</li>
+                        <li>시선은 정면보고 바(봉)는 가슴 윗쪽 쇄골에 닿고 팔꿈치는 옆구리쪽으로 오게 당겨주기</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f094.gif" alt="랫풀다운 동작" width="390" height="390" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                </ol>
               </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">02</span>
-              <div class="ex-body">
-                <h3 class="ex-name">네거티브 풀업</h3>
-                <ul class="desc">
-                  <li>점프하고 내려올때 최대한 등으로 버티기</li>
-                  <li>10회씩 4세트 이상 추천</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip tall"><img src="clips/f411.gif" alt="네거티브 풀업 동작" width="368" height="654" loading="lazy" decoding="async"></figure>
-                </div>
+            </details>
+          </section>
+          <section class="session" id="d-2026-12-16">
+            <details>
+              <summary class="s-head">
+                <h2 class="s-date">2026년 12월 16일<span class="s-dow">수</span></h2>
+                <span class="s-meta"><b>7</b>개 운동<span class="clipn"><span class="sep">·</span><b>3</b>장</span></span>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="s-body">
+                <ol class="ex">
+                  <li class="ex-item">
+                    <span class="ex-no">01</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">월 골반 후방경사</h3>
+                      <ul class="desc">
+                        <li>벽에 몸을 기대고 등 허리가 벽에 닿도록 골반을 뒤로 넘겨주기</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip tall"><img src="clips/f074.gif" alt="월 골반 후방경사 동작" width="406" height="640" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">02</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">고관절 가동성 스트레칭</h3>
+                      <ul class="desc">
+                        <li>폼롤러를 몸 옆에 세워두고 한다리씩 넘겼다가 돌아오기</li>
+                        <li>코어 힘 유지하며 몸 최대한 흔들리지 않게 고정하기</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip"><img src="clips/f271.jpeg" alt="고관절 가동성 스트레칭 동작" width="604" height="512" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">03</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">Y레이즈 + 엔젤프레스</h3>
+                      <ul class="desc">
+                        <li>힙힌지를 깊게 주며 상체 기울이기</li>
+                        <li>막대기를 쥐고 머리 위로 올리고 뒷통수를 스치듯이 등으로 당기기</li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">04</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">다이아몬드프레스</h3>
+                      <ul class="desc">
+                        <li>바닥에 엎드려 손은 다이아몬드 모양</li>
+                        <li>팔꿈치는 귀 옆에 위치</li>
+                        <li>턱은 가볍게 당기고 유지</li>
+                        <li>팔,손바닥,손가락을 모두 이용해 바닥을 누르며 상체를 들기 (뒷 목 뿌리가 천장을 향하는 느낌)</li>
+                        <li>허리 힘 들어가지 않도록 유지</li>
+                      </ul>
+                      <div class="clips">
+                        <figure class="clip tall"><img src="clips/f068.gif" alt="다이아몬드프레스 동작" width="360" height="414" loading="lazy" decoding="async"></figure>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">05</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">경추-흉추 굴곡</h3>
+                      <ul class="desc">
+                        <li>벽에 밀착 후 큰 걸음 앞으로</li>
+                        <li>양손은 덤벨 가볍게 쥔 후 턱 -&gt; 흉추 -&gt; 등,허리 -&gt; 골반 굴곡 진행</li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">06</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">락킹(개구리자세)</h3>
+                      <ul class="desc">
+                        <li>네발기기 자세, 골반중립 유지하며 몸통을 엉덩이 방면으로 보내기 -&gt; 고관절 접힘 활성화</li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="ex-item">
+                    <span class="ex-no">07</span>
+                    <div class="ex-body">
+                      <h3 class="ex-name">골반 전방/후방 경사</h3>
+                      <ul class="desc">
+                        <li>전방경사 : 골반을 앞으로 돌린 상태(위에서 아래)</li>
+                        <li>후방경사 : 골반을 뒤로 돌린 상태(아래에서 위로)</li>
+                      </ul>
+                    </div>
+                  </li>
+                </ol>
               </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">03</span>
-              <div class="ex-body">
-                <h3 class="ex-name">랫풀다운</h3>
-                <ul class="desc">
-                  <li>무릎패드 높이는 낮게 설정 후 뒷꿈치를 들어서 패드와 최대한 밀착 (하체 고정)</li>
-                  <li>허벅지 중간-무릎사이쯤 패드가 닿도록 앉기</li>
-                  <li>상체는 뒤로 살짝 기울이고 배에 힘들어오는지 인지하기 (허리 꺾이지 않게 주의)</li>
-                  <li>케이블 궤적과 아랫팔 각도를 일치시키며 팔꿈치가 옆구리를 지나 몸 뒤로 향하도록 당기기</li>
-                  <li>시선은 정면보고 바(봉)는 가슴 윗쪽 쇄골에 닿고 팔꿈치는 옆구리쪽으로 오게 당겨주기</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f094.gif" alt="랫풀다운 동작" width="390" height="390" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-          </ol>
+            </details>
+          </section>
         </div>
       </details>
-    </section>
-    <section class="session" id="d-2026-12-16">
-      <details>
-        <summary class="s-head">
-          <h2 class="s-date">2026년 12월 16일<span class="s-dow">수</span></h2>
-          <span class="s-meta"><b>7</b>개 운동<span class="clipn"><span class="sep">·</span><b>3</b>장</span></span>
-          <span class="chev" aria-hidden="true"></span>
-        </summary>
-        <div class="s-body">
-          <ol class="ex">
-            <li class="ex-item">
-              <span class="ex-no">01</span>
-              <div class="ex-body">
-                <h3 class="ex-name">월 골반 후방경사</h3>
-                <ul class="desc">
-                  <li>벽에 몸을 기대고 등 허리가 벽에 닿도록 골반을 뒤로 넘겨주기</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip tall"><img src="clips/f074.gif" alt="월 골반 후방경사 동작" width="406" height="640" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">02</span>
-              <div class="ex-body">
-                <h3 class="ex-name">고관절 가동성 스트레칭</h3>
-                <ul class="desc">
-                  <li>폼롤러를 몸 옆에 세워두고 한다리씩 넘겼다가 돌아오기</li>
-                  <li>코어 힘 유지하며 몸 최대한 흔들리지 않게 고정하기</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip"><img src="clips/f271.jpeg" alt="고관절 가동성 스트레칭 동작" width="604" height="512" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">03</span>
-              <div class="ex-body">
-                <h3 class="ex-name">Y레이즈 + 엔젤프레스</h3>
-                <ul class="desc">
-                  <li>힙힌지를 깊게 주며 상체 기울이기</li>
-                  <li>막대기를 쥐고 머리 위로 올리고 뒷통수를 스치듯이 등으로 당기기</li>
-                </ul>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">04</span>
-              <div class="ex-body">
-                <h3 class="ex-name">다이아몬드프레스</h3>
-                <ul class="desc">
-                  <li>바닥에 엎드려 손은 다이아몬드 모양</li>
-                  <li>팔꿈치는 귀 옆에 위치</li>
-                  <li>턱은 가볍게 당기고 유지</li>
-                  <li>팔,손바닥,손가락을 모두 이용해 바닥을 누르며 상체를 들기 (뒷 목 뿌리가 천장을 향하는 느낌)</li>
-                  <li>허리 힘 들어가지 않도록 유지</li>
-                </ul>
-                <div class="clips">
-                  <figure class="clip tall"><img src="clips/f068.gif" alt="다이아몬드프레스 동작" width="360" height="414" loading="lazy" decoding="async"></figure>
-                </div>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">05</span>
-              <div class="ex-body">
-                <h3 class="ex-name">경추-흉추 굴곡</h3>
-                <ul class="desc">
-                  <li>벽에 밀착 후 큰 걸음 앞으로</li>
-                  <li>양손은 덤벨 가볍게 쥔 후 턱 -&gt; 흉추 -&gt; 등,허리 -&gt; 골반 굴곡 진행</li>
-                </ul>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">06</span>
-              <div class="ex-body">
-                <h3 class="ex-name">락킹(개구리자세)</h3>
-                <ul class="desc">
-                  <li>네발기기 자세, 골반중립 유지하며 몸통을 엉덩이 방면으로 보내기 -&gt; 고관절 접힘 활성화</li>
-                </ul>
-              </div>
-            </li>
-            <li class="ex-item">
-              <span class="ex-no">07</span>
-              <div class="ex-body">
-                <h3 class="ex-name">골반 전방/후방 경사</h3>
-                <ul class="desc">
-                  <li>전방경사 : 골반을 앞으로 돌린 상태(위에서 아래)</li>
-                  <li>후방경사 : 골반을 뒤로 돌린 상태(아래에서 위로)</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </details>
-    </section>
   </div>
   <footer class="foot">
     <span>코치가 수업 후 기록한 운동 일지입니다.</span>
@@ -333,13 +373,15 @@ details[open] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
   </footer>
 </div>
 <script>
-/* 회차 탭을 누르면 그 회차 카드를 펼친다. 저장하는 값은 없다. */
+/* 회차 탭을 누르면 그 회차가 든 달과 회차 카드를 함께 펼친다. 저장하는 값은 없다. */
 (function () {
   document.addEventListener('click', function (e) {
     var link = e.target.closest ? e.target.closest('a[href^="#d-"]') : null;
     if (!link) return;
     var card = document.querySelector(link.getAttribute('href'));
     if (!card) return;
+    var grp = card.closest('details.mgrp');
+    if (grp) grp.open = true;
     var box = card.querySelector('details');
     if (box) box.open = true;
     var tabs = document.querySelectorAll('.dates a');
